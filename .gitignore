@@ -1,0 +1,9 @@
+# Local simulator output and platform-specific counter builds
+/Project/work/
+/Project/*.cr.mti
+/Project/transcript
+/Project/*.wlf
+/Project/*.vcd
+/Project/*.exe
+/Project/*.vvp
+__pycache__/
