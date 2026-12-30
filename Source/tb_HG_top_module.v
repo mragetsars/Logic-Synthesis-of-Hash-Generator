@@ -44,7 +44,8 @@ module tb_HG_top_module;
         rst   = 1'b1;
         start = 1'b0;
 
-        in_put = 32'hdf01f0b7;
+        if (!$value$plusargs("VECTOR=%h", in_put))
+            in_put = 32'hdf01f0b7;
 
         #25;
         rst = 1'b0;

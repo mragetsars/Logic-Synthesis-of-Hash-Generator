@@ -5,7 +5,7 @@ module tb_HG_const_mem;
     parameter ADDR_WIDTH = 6;
     
     reg [ADDR_WIDTH-1:0] i_addr;
-    wire [31:0] data;
+    wire [7:0] data;
     integer k;
 
     HG_const_mem #(

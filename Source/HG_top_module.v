@@ -1,7 +1,7 @@
 module HG_top_module #(
     parameter integer WIDTH = 32,
     parameter integer WORD  = WIDTH / 4,
-    parameter MEM_PATH = "./constant.mem",
+    parameter MEM_PATH = "k.mem",
     parameter A_reg_INIT = 8'h01,
     parameter B_reg_INIT = 8'h89,
     parameter C_reg_INIT = 8'hfe,

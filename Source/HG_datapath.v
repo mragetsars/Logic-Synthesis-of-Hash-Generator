@@ -1,7 +1,7 @@
 module HG_datapath #(
     parameter integer WIDTH = 32,
     parameter integer WORD  = WIDTH / 4,
-    parameter MEM_PATH = "./constant.mem",
+    parameter MEM_PATH = "k.mem",
     parameter A_reg_INIT = 8'h01,
     parameter B_reg_INIT = 8'h89,
     parameter C_reg_INIT = 8'hfe,
@@ -124,6 +124,8 @@ module HG_datapath #(
         .i_is_all_one(i_is_all_one)
     );
 
-    assign out_put = {A_reg, B_reg, C_reg, D_reg};
+    HG_result #(.WIDTH(WIDTH), .WORD(WORD)) u_result (
+        .A(A_reg), .B(B_reg), .C(C_reg), .D(D_reg), .out(out_put)
+    );
 
 endmodule

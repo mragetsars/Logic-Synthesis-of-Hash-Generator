@@ -1,6 +1,6 @@
 module HG_const_mem #(
 parameter ADDR_WIDTH = 6,
-parameter PATH = "./constant.mem"
+parameter PATH = "k.mem"
 )(
 input  [ADDR_WIDTH-1:0] i_addr,
 output reg [7:0] data

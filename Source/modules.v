@@ -1,7 +1,7 @@
 module c1(input A0 , A1 , SA , B0 , B1 ,SB , S0 , S1,output f) ;
- initial begin 
-      $system("c1.exe");
-    end
+`ifdef CA3_COUNT_CELLS
+    initial $system("c1.exe");
+`endif
 wire f1 , f2 , s2; 
 assign f1 = (SA)? A1:A0;
 assign f2 = (SB)? B1:B0;
@@ -10,9 +10,9 @@ assign f=(s2)?f2:f1;
 endmodule
 module c2 (input D00 , D01 ,D10 , D11 , A1 , B1 , A0 , B0 , output reg out);
     integer fd ;
-   initial begin 
-      $system("c2.exe");
-    end
+`ifdef CA3_COUNT_CELLS
+    initial $system("c2.exe");
+`endif
     wire s0 , s1; 
     assign s1 = A1 | B1 ;
     assign s0 = A0 & B0 ;
@@ -47,9 +47,9 @@ module FDCP(
       Q <= D;
 endmodule
 module s1(input D00 , D01 ,D10 , D11 , A1 , B1 , A0 , clr , clk , output out);
- initial begin 
-      $system("s2-s1.exe");
-    end
+`ifdef CA3_COUNT_CELLS
+    initial $system("s2-s1.exe");
+`endif
     wire s0 , s1 ,d; 
     assign s1 = A1 | B1 ;
     assign s0 = A0 & clr ;
@@ -62,9 +62,9 @@ module s1(input D00 , D01 ,D10 , D11 , A1 , B1 , A0 , clr , clk , output out);
 
 endmodule
 module s2(input D00 , D01 ,D10 , D11 , A1 , B1 , A0,B0 , clr , clk , output out);
- initial begin 
-      $system("s2-s1.exe");
-    end
+`ifdef CA3_COUNT_CELLS
+    initial $system("s2-s1.exe");
+`endif
      wire s0 , s1 ,d; 
     assign s1 = A1 | B1 ;
     assign s0 = A0 & B0;

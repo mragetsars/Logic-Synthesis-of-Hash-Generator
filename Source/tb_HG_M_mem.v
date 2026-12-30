@@ -2,7 +2,7 @@
 
 module tb_HG_M_mem;
 
-    parameter WIDTH = 128;
+    parameter WIDTH = 32;
 
     reg clk;
     reg load_msg;
@@ -42,22 +42,22 @@ module tb_HG_M_mem;
         #20;
 
         load_msg = 1;
-        msg_in = 128'h11111111222222223333333344444444;
+        msg_in = 32'h11223344;
         #10;
 
         load_msg = 0;
-        msg_in = 128'hFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF;
+        msg_in = 32'hFFFFFFFF;
         #20;
 
         load_msg = 1;
-        msg_in = 128'hDEADBEEFCAFEBABE0123456789ABCDEF;
+        msg_in = 32'h89ABCDEF;
         #10;
 
         load_msg = 1;
         msg_in = $random;
         #10;
         
-        msg_in = {$random, $random, $random, $random};
+        msg_in = $random;
         #10;
 
         $stop;
